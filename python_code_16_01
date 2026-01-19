@@ -1,0 +1,78 @@
+# Hardware Shop – Warenkorb-System
+
+# Produktkatalog als Dictionary (Produktname : Preis)
+katalog = {
+    "Tastatur": 29.99,
+    "Maus": 19.99,
+    "Monitor": 149.99,
+    "USB-Stick": 9.99,
+    "Headset": 39.99
+}
+
+# Warenkorb als Liste
+#Fügt ein Produkt zum Warenkorb hinzu, wenn es im Katalog existiert.
+warenkorb = []
+
+
+def add_item(product_name):
+    if product_name in katalog:
+        warenkorb.append(product_name)
+        print(f"{product_name} wurde dem Warenkorb hinzugefügt.")
+        return True
+    else:
+        print(f"Produkt '{product_name}' ist nicht im Katalog vorhanden.")
+        return False
+
+#Berechnet die Zwischensumme aller Produkte im Warenkorb.
+def calculate_zwischensumme():
+
+    zwischensumme = 0.0
+    for item in warenkorb:
+        zwischensumme += katalog[item]
+    return zwischensumme
+
+#Gewährt 10 % Rabatt ab einem Einkaufswert von 10 Euro.
+def apply_discount(menge):
+
+    if menge >= 10:
+        return menge * 0.9
+    else:
+        return menge
+
+#Gibt eine übersichtliche Liste der Produkte im Warenkorb aus.
+def print_warenkorb():
+
+    if not warenkorb:
+        print("Der Warenkorb ist leer.")
+        return
+
+    print("Warenkorb:")
+    item_summary = {}
+
+    # Mengen der Produkte zusammenfassen
+    for item in warenkorb:
+        if item in item_summary:
+            item_summary[item] += 1
+        else:
+            item_summary[item] = 1
+
+    # Ausgabe der Produkte
+    for item, quantity in item_summary.items():
+        preis = katalog[item]
+        print(f"- {item}: {quantity} x {preis:.2f} €")
+
+
+# --- Beispielhafter Programmablauf ---
+add_item("Tastatur")
+add_item("Maus")
+add_item("Maus")
+add_item("USB-Stick")
+add_item("Grafikkarte")  # nicht im Katalog
+
+print_warenkorb()
+
+zwischensumme = calculate_zwischensumme()
+endsumme = apply_discount(zwischensumme)
+
+print(f"Zwischensumme: {zwischensumme:.2f} €")
+print(f"Endsumme (nach Rabatt): {endsumme:.2f} €")
